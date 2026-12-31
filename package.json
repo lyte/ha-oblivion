@@ -13,7 +13,8 @@
     "lint": "eslint src tests preview --max-warnings=0",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "screenshots": "playwright test tests/e2e/screenshots.spec.ts"
+    "screenshots": "playwright test tests/e2e/screenshots.spec.ts",
+    "validate": "node scripts/validate-marketplace.mjs"
   },
   "dependencies": {
     "lit": "^3.2.1"
