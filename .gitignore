@@ -1,0 +1,13 @@
+node_modules/
+dist/*.map
+.vite/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+demo/ha-config/.storage/
+demo/ha-config/home-assistant_v2.db*
+demo/ha-config/home-assistant.log*
+demo/ha-config/.ha_run.lock
+*.pyc
+.DS_Store
