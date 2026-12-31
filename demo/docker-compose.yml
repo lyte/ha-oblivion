@@ -1,0 +1,13 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha-oblivion-demo
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./ha-config:/config
+      - ../themes:/config/themes
+      - ../dist:/config/www/community/ha-oblivion
+    environment:
+      - TZ=America/Edmonton
+    restart: unless-stopped

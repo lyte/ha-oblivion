@@ -1,0 +1,145 @@
+# Demo Home Assistant for ha-oblivion
+# Author: futuristicvlad
+default_config:
+
+homeassistant:
+  name: Oblivion Demo
+  latitude: 53.5461
+  longitude: -113.4938
+  elevation: 645
+  unit_system: metric
+  time_zone: America/Edmonton
+
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/community/ha-oblivion/oblivion-fonts.js
+
+lovelace:
+  mode: yaml
+  resources:
+    - url: /local/community/ha-oblivion/ha-oblivion.js
+      type: module
+  dashboards:
+    oblivion-demo:
+      mode: yaml
+      title: Home Command
+      icon: mdi:radar
+      show_in_sidebar: true
+      filename: dashboards/overview.yaml
+
+demo:
+
+template:
+  - sensor:
+      - name: Indoor temperature
+        unique_id: indoor_temperature
+        unit_of_measurement: "°C"
+        state: "21.4"
+      - name: Outdoor temperature
+        unique_id: outdoor_temperature
+        unit_of_measurement: "°C"
+        state: "-14"
+      - name: Humidity
+        unique_id: humidity
+        unit_of_measurement: "%"
+        state: "38"
+      - name: Home load
+        unique_id: home_load
+        unit_of_measurement: kW
+        state: "3.18"
+      - name: Solar power
+        unique_id: solar_power
+        unit_of_measurement: kW
+        state: "1.85"
+      - name: Battery power
+        unique_id: battery_power
+        unit_of_measurement: kW
+        state: "0.92"
+      - name: Battery soc
+        unique_id: battery_soc
+        unit_of_measurement: "%"
+        state: "78"
+      - name: Grid power
+        unique_id: grid_power
+        unit_of_measurement: kW
+        state: "0.41"
+      - name: Living temperature
+        unique_id: living_temperature
+        unit_of_measurement: "°C"
+        state: "21.6"
+      - name: Kitchen temperature
+        unique_id: kitchen_temperature
+        unit_of_measurement: "°C"
+        state: "21.2"
+      - name: Bedroom temperature
+        unique_id: bedroom_temperature
+        unit_of_measurement: "°C"
+        state: "19.8"
+      - name: Office temperature
+        unique_id: office_temperature
+        unit_of_measurement: "°C"
+        state: "22.1"
+      - name: Living humidity
+        unique_id: living_humidity
+        unit_of_measurement: "%"
+        state: "38"
+      - name: Kitchen humidity
+        unique_id: kitchen_humidity
+        unit_of_measurement: "%"
+        state: "41"
+      - name: Bedroom humidity
+        unique_id: bedroom_humidity
+        unit_of_measurement: "%"
+        state: "36"
+      - name: Office humidity
+        unique_id: office_humidity
+        unit_of_measurement: "%"
+        state: "35"
+      - name: Download speed
+        unique_id: download_speed
+        state: "184"
+      - name: Upload speed
+        unique_id: upload_speed
+        state: "62"
+      - name: Ping
+        unique_id: ping
+        unit_of_measurement: ms
+        state: "11"
+      - name: Zimaboard cpu
+        unique_id: zimaboard_cpu
+        state: "22"
+      - name: Zimaboard mem
+        unique_id: zimaboard_mem
+        state: "41"
+  - binary_sensor:
+      - name: Zimaboard
+        unique_id: zimaboard
+        state: "on"
+      - name: ZimaBlade
+        unique_id: zimablade
+        state: "off"
+      - name: Driveway motion
+        unique_id: driveway_motion
+        state: "on"
+      - name: Office window
+        unique_id: office_window
+        state: "off"
+
+cover:
+  - platform: demo
+
+lock:
+  - platform: demo
+
+light:
+  - platform: demo
+
+media_player:
+  - platform: demo
+
+camera:
+  - platform: demo
+
+climate:
+  - platform: demo

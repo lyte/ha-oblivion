@@ -1,0 +1,43 @@
+title: Home Command
+views:
+  - title: Overview
+    type: sections
+    max_columns: 3
+    theme: Oblivion
+    cards: []
+    sections:
+      - type: grid
+        cards:
+          - type: custom:oblivion-compass-header
+            title: HOME COMMAND
+            location: EDMONTON, AB
+            indoor_temp: sensor.indoor_temperature
+            outdoor_temp: sensor.outdoor_temperature
+            solar: sensor.solar_power
+          - type: custom:oblivion-alert-strip
+            triggers:
+              - entity: binary_sensor.zimablade
+                state: "off"
+                label: ZimaBlade offline
+          - type: custom:oblivion-hud-clock
+            weather: weather.demo_weather_south
+          - type: custom:oblivion-room-tile
+            title: Living Room
+            temperature: sensor.living_temperature
+            humidity: sensor.living_humidity
+          - type: custom:oblivion-pitch-ladder
+            gauges:
+              - entity: sensor.indoor_temperature
+                min: 16
+                max: 26
+                target: 21.5
+          - type: custom:oblivion-energy-flow
+            solar: sensor.solar_power
+            battery: sensor.battery_power
+            grid: sensor.grid_power
+            home: sensor.home_load
+          - type: custom:oblivion-topographic-history
+            entity: sensor.home_load
+          - type: custom:oblivion-vernier-thermostat
+            entity: climate.ecobee
+            outdoor: sensor.outdoor_temperature

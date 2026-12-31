@@ -1,0 +1,49 @@
+# Tablet kiosk example — calm ALL CLEAR state
+# Author: futuristicvlad
+title: Home Command Kiosk
+views:
+  - title: Kiosk
+    type: sections
+    max_columns: 3
+    theme: Oblivion
+    sections:
+      - type: grid
+        cards:
+          - type: custom:oblivion-compass-header
+            title: HOME COMMAND · KIOSK
+            indoor_temp: sensor.indoor_temperature
+            outdoor_temp: sensor.outdoor_temperature
+            solar: sensor.solar_power
+            grid_options:
+              columns: 12
+          - type: custom:oblivion-alert-strip
+            hide_when_clear: false
+            clear_message: All systems nominal
+            triggers:
+              - entity: cover.garage
+                state: open
+            grid_options:
+              columns: 12
+          - type: custom:oblivion-hud-clock
+            weather: weather.home
+          - type: custom:oblivion-room-tile
+            title: Living Room
+            lights: [light.living_1]
+            temperature: sensor.living_temperature
+            humidity: sensor.living_humidity
+          - type: custom:oblivion-pitch-ladder
+            gauges:
+              - entity: sensor.indoor_temperature
+                min: 16
+                max: 26
+                target: 21.5
+          - type: custom:oblivion-telemetry-matrix
+            columns: [PING, CPU]
+            rows:
+              - name: Zimaboard
+                checks: [binary_sensor.zimaboard, sensor.zimaboard_cpu]
+          - type: custom:oblivion-energy-flow
+            solar: sensor.solar_power
+            battery: sensor.battery_power
+            grid: sensor.grid_power
+            home: sensor.home_load

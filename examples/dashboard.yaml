@@ -1,0 +1,129 @@
+# Oblivion example dashboard (sections view)
+# Author: futuristicvlad
+title: Home Command
+views:
+  - title: Overview
+    type: sections
+    max_columns: 3
+    theme: Oblivion
+    sections:
+      - type: grid
+        cards:
+          - type: custom:oblivion-compass-header
+            title: HOME COMMAND
+            location: EDMONTON, AB
+            indoor_temp: sensor.indoor_temperature
+            outdoor_temp: sensor.outdoor_temperature
+            solar: sensor.solar_power
+            lights:
+              - light.living_1
+              - light.kitchen
+            alerts:
+              - cover.garage
+              - binary_sensor.zimablade
+            grid_options:
+              columns: 12
+          - type: custom:oblivion-alert-strip
+            hide_when_clear: false
+            triggers:
+              - entity: cover.garage
+                state: open
+                label: Garage door open
+              - entity: binary_sensor.zimablade
+                state: "off"
+                label: ZimaBlade offline
+            actions:
+              - label: CLOSE GARAGE
+                tap_action:
+                  action: call-service
+                  service: cover.close_cover
+                  entity: cover.garage
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: custom:oblivion-hud-clock
+            title: HUD Clock & Edmonton Weather
+            weather: weather.home
+            sun: sun.sun
+          - type: custom:oblivion-room-tile
+            title: Living Room
+            lights: [light.living_1, light.living_2]
+            temperature: sensor.living_temperature
+            humidity: sensor.living_humidity
+          - type: custom:oblivion-room-tile
+            title: Kitchen
+            lights: [light.kitchen]
+            temperature: sensor.kitchen_temperature
+            humidity: sensor.kitchen_humidity
+          - type: custom:oblivion-pitch-ladder
+            title: Pitch-Ladder Gauges
+            gauges:
+              - entity: sensor.indoor_temperature
+                name: Indoor temp
+                min: 16
+                max: 26
+                target: 21.5
+                normal_min: 19
+                normal_max: 22.5
+                unit: "°C"
+              - entity: sensor.humidity
+                name: Humidity
+                min: 20
+                max: 65
+                target: 42
+                unit: "%"
+              - entity: sensor.home_load
+                name: Home load
+                min: 0
+                max: 6
+                alert_high: 4.8
+                unit: kW
+      - type: grid
+        cards:
+          - type: custom:oblivion-telemetry-matrix
+            title: Device Telemetry LED Matrix
+            columns: [PING, CPU, MEM]
+            rows:
+              - name: Zimaboard
+                checks: [binary_sensor.zimaboard, sensor.zimaboard_cpu, sensor.zimaboard_mem]
+              - name: ZimaBlade
+                checks: [binary_sensor.zimablade, binary_sensor.zimablade, binary_sensor.zimablade]
+          - type: custom:oblivion-energy-flow
+            solar: sensor.solar_power
+            battery: sensor.battery_power
+            battery_soc: sensor.battery_soc
+            grid: sensor.grid_power
+            home: sensor.home_load
+      - type: grid
+        cards:
+          - type: custom:oblivion-topographic-history
+            entity: sensor.home_load
+          - type: custom:oblivion-prism-overview
+            rooms:
+              - name: Living
+                temperature: sensor.living_temperature
+                lights: [light.living_1]
+              - name: Kitchen
+                temperature: sensor.kitchen_temperature
+                lights: [light.kitchen]
+              - name: Garage
+                alert: cover.garage
+      - type: grid
+        cards:
+          - type: custom:oblivion-orbital-radar
+            entities: [person.owner, device_tracker.car]
+          - type: custom:oblivion-vernier-thermostat
+            entity: climate.home
+            outdoor: sensor.outdoor_temperature
+          - type: custom:oblivion-camera-reticle
+            entity: camera.driveway
+            motion: binary_sensor.driveway_motion
+          - type: custom:oblivion-orbital-media
+            entity: media_player.living_room
+          - type: custom:oblivion-perimeter-bitmask
+            entities: [lock.front_door, cover.garage]
+          - type: custom:oblivion-throughput-sonar
+            download: sensor.download_speed
+            upload: sensor.upload_speed
+            ping: sensor.ping
