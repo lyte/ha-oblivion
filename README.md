@@ -1,27 +1,34 @@
-# Oblivion
+# Oblivion Cards
 
-Home Assistant theme pack and dashboard cards in the GMUNK *Oblivion* movie UI language.
+Home Assistant dashboard cards in the GMUNK *Oblivion* movie UI language.
 
 Author: **futuristicvlad**
 
 ![Oblivion dark desktop](docs/screenshots/dark-desktop.png)
 
+This repository is the **cards (plugin)** package. The matching themes live in the companion Marketplace theme repo: [lyte/ha-oblivion-theme](https://github.com/lyte/ha-oblivion-theme).
+
 ## What you get
 
-- Theme **Oblivion** with dark and day modes
-- Theme **Oblivion Lite** with dark and day modes (no glow, no animation, minute clock, outline charts)
-- Fifteen custom cards that follow the same tokens
+- Fifteen custom cards that follow the Oblivion tokens
 - Self-hosted Space Grotesk and JetBrains Mono subsets
+- Optional `oblivion-fonts.js` font loader for theme-only installs
+- Generated theme YAML kept here as the source copied to the theme repo
 
 The theme works without card-mod.
 
 ## Install
 
-This repository holds both the themes and the cards so they can be developed together. The Home Assistant Marketplace installs **one content type per repository**.
+The Home Assistant Marketplace installs **one content type per repository**.
 
-### Manual (themes and cards)
+### Marketplace
 
-1. Copy `themes/ha-oblivion.yaml` into your Home Assistant `themes` folder.
+1. Install the **theme** from [lyte/ha-oblivion-theme](https://github.com/lyte/ha-oblivion-theme).
+2. Install the **cards** from this repository as a Dashboard plugin. Releases ship `ha-oblivion.zip` (Home Assistant 2026.12+) and a single-file `ha-oblivion.js`.
+
+### Manual
+
+1. Install the theme from [lyte/ha-oblivion-theme](https://github.com/lyte/ha-oblivion-theme), or copy `themes/ha-oblivion.yaml` from this repo into `themes/`.
 2. Confirm `configuration.yaml` still has:
 
 ```yaml
@@ -33,25 +40,15 @@ frontend:
 4. Add a dashboard resource: `/local/community/ha-oblivion/ha-oblivion.js` as a JavaScript module.
 5. Reload themes, pick **Oblivion** or **Oblivion Lite** in your profile, and add cards from the picker.
 
-Theme-only users can also load `/local/community/ha-oblivion/oblivion-fonts.js` with `frontend.extra_module_url`. Cards already load the fonts once. Without either, the UI falls back to system fonts.
-
-### Marketplace
-
-- To install the **cards**, add this repository as a Dashboard plugin. Releases ship `ha-oblivion.zip` (Home Assistant 2026.12+) and a single-file `ha-oblivion.js`.
-- To install the **themes** from the Marketplace, a companion repository that contains only `themes/ha-oblivion.yaml`, `hacs.json`, and a README with screenshots is required. This development repo is not split.
-
-A companion theme repository would need:
-
-- Public GitHub repo with `hacs.json` (`name`, optional `homeassistant`)
-- `themes/ha-oblivion.yaml` generated from the same token source
-- README with dark and day screenshots
-- Marketplace validation with `category: theme`
+Theme-only users can load `/local/community/ha-oblivion/oblivion-fonts.js` with `frontend.extra_module_url`. Cards already load the fonts once. Without either, the UI falls back to system fonts.
 
 ## Theme selection
 
 Profile → Theme → **Oblivion** or **Oblivion Lite**. Dark/light follows your Home Assistant appearance setting. Day mode uses the approved light tokens.
 
 Lite mode sets `--oblivion-lite: 1`. Cards also accept `lite: true`.
+
+The HUD clock uses `hass.config.time_zone` from Home Assistant, not the browser clock.
 
 ## Cards
 
@@ -91,6 +88,16 @@ Tablet 1280×800 and phone 390×844 captures live in `docs/screenshots/`.
 - Keep the alert strip visible with `hide_when_clear: false` so ALL CLEAR stays on screen.
 - Prefer **Oblivion Lite** on always-on panels.
 
+## Theme sync
+
+`themes/ha-oblivion.yaml` is generated from `tokens/tokens.json`. The companion theme repo pulls that file with a GitHub Action and opens a pull request when it drifts. No extra secret is required: the source repo is public, and the theme repo uses its own `GITHUB_TOKEN` to open the sync PR.
+
+Local copy:
+
+```bash
+scripts/sync-theme-repo.sh /path/to/ha-oblivion-theme
+```
+
 ## Develop
 
 ```bash
@@ -107,8 +114,6 @@ Demo Home Assistant:
 npm run build
 docker compose -f demo/docker-compose.yml up
 ```
-
-Tokens live in `tokens/tokens.json`. `npm run generate` writes the theme YAML and card token module from that file.
 
 ## License
 

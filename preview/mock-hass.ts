@@ -78,6 +78,7 @@ export function createMockHass(opts: { clear?: boolean } = {}): HassLike {
   return {
     states,
     language: "en",
+    config: { time_zone: "America/Edmonton", unit_system: { temperature: "°C" } },
     callService: async () => ({}),
     callWS: async <T>() => ({}) as T,
     connection: {

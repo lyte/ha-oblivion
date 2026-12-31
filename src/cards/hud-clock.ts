@@ -6,6 +6,7 @@ import { OblivionCard, registerCard } from "../shared/base-card";
 import { entityField, liteField, titleField } from "../shared/forms";
 import { polar, arcPath, formatTemp } from "../shared/geometry";
 import { subscribeClock, animationsPaused } from "../shared/motion";
+import { formatZonedDate, formatZonedTime, zonedClock } from "../shared/timezone";
 import { isUnavailable, type HassLike, type LovelaceCardConfig } from "../shared/types";
 
 interface Forecast {
@@ -105,9 +106,10 @@ export class OblivionHudClock extends OblivionCard {
     const lite = this.lite || animationsPaused(this.lite);
     const cx = 100;
     const cy = 100;
-    const h = this.now.getHours();
-    const m = this.now.getMinutes();
-    const s = lite ? 0 : this.now.getSeconds();
+    const zoned = zonedClock(this.now, this.hass?.config?.time_zone);
+    const h = zoned.hour;
+    const m = zoned.minute;
+    const s = lite ? 0 : zoned.second;
     const hDeg = ((h % 12) + m / 60) * 30;
     const mDeg = (m + s / 60) * 6;
     const sDeg = s * 6;
@@ -151,7 +153,9 @@ export class OblivionHudClock extends OblivionCard {
     const weather = c?.weather ? this.hass?.states[c.weather] : undefined;
     const sun = this.hass?.states[c?.sun ?? "sun.sun"];
     const temp = weather ? Number(weather.attributes.temperature) : NaN;
-    const time = this.now.toLocaleTimeString(this.hass?.language ?? "en", {
+    const language = this.hass?.language ?? "en";
+    const timeZone = this.hass?.config?.time_zone;
+    const time = formatZonedTime(this.now, language, timeZone, {
       hour: "numeric",
       minute: "2-digit",
       timeZoneName: this.lite ? undefined : "short",
@@ -178,15 +182,15 @@ export class OblivionHudClock extends OblivionCard {
                     <div class="mono muted" style="font-size:10.5px;line-height:1.65;">
                       Wind ${weather.attributes.wind_bearing ?? ""} ${weather.attributes.wind_speed ?? "—"} ·
                       Pressure ${weather.attributes.pressure ?? "—"}<br />
-                      Sun ${sun?.attributes.next_rising ? new Date(String(sun.attributes.next_rising)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
+                      Sun ${sun?.attributes.next_rising ? formatZonedTime(new Date(String(sun.attributes.next_rising)), language, timeZone, { hour: "2-digit", minute: "2-digit" }) : "—"}
                       –
-                      ${sun?.attributes.next_setting ? new Date(String(sun.attributes.next_setting)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}
+                      ${sun?.attributes.next_setting ? formatZonedTime(new Date(String(sun.attributes.next_setting)), language, timeZone, { hour: "2-digit", minute: "2-digit" }) : "—"}
                     </div>
                   </div>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(${Math.max(days.length, 1)},1fr);gap:6px;margin-top:12px;">
                   ${days.map((d) => {
-                    const day = new Date(d.datetime).toLocaleDateString(this.hass?.language ?? "en", { weekday: "short" }).toUpperCase();
+                    const day = formatZonedDate(new Date(d.datetime), language, timeZone, { weekday: "short" }).toUpperCase();
                     return html`<div style="text-align:center;border:1px solid var(--ob-line);border-radius:2px;padding:6px 2px;">
                       <div class="mono fine" style="font-size:9px;">${day}</div>
                       <div class="mono" style="font-size:11px;font-weight:600;">${d.temperature ?? "—"}°</div>
